@@ -4,6 +4,12 @@ import { posts, formatPostDate, readingMinutes } from './posts'
 import { SiteNav, SiteFooter } from './site'
 import { links } from './links'
 
+const maisayShots = [
+  { src: '/images/apps/maisay-01.webp', alt: 'MaiSay: Chinese, finally explained, with a character card for 妈' },
+  { src: '/images/apps/maisay-02.webp', alt: 'MaiSay: one course from HSK 1 to HSK 6' },
+  { src: '/images/apps/maisay-07.webp', alt: 'MaiSay grading each syllable of a spoken sentence and naming the one fix' },
+]
+
 const stepoShots = [
   { src: '/images/apps/stepo-01.webp', alt: 'Stepo feed with steps that are live right now' },
   { src: '/images/apps/stepo-02.webp', alt: 'A Stepo step, live for 24 hours' },
@@ -41,13 +47,70 @@ function App() {
             Chau Apps makes its own apps and runs them.
           </h1>
           <p className="mt-7 text-lg md:text-xl text-ink-muted leading-relaxed max-w-[52ch]">
-            A software company from Vietnam. Stepo and MaiSay are live on
+            A software company from Vietnam. MaiSay and Stepo are live on
             the App Store and Google Play. The founder writes about the
             engineering behind both.
           </p>
         </motion.header>
 
         <div id="apps" className="scroll-mt-20 flex flex-col gap-5">
+          <section aria-labelledby="maisay-title" className="rounded-[32px] overflow-hidden bg-maisay text-ink">
+            <div className="grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-8 px-6 pt-8 sm:px-10 sm:pt-12 lg:pl-14 lg:pr-10">
+              <div className="lg:pb-14 lg:self-center">
+                <div className="flex flex-wrap items-center gap-3 mb-8">
+                  <img
+                    src="/images/apps/maisay-icon.webp"
+                    alt=""
+                    className="w-12 h-12 rounded-[12px] ring-2 ring-ink/10"
+                  />
+                  <span id="maisay-title" className="font-display text-2xl font-bold tracking-tight">
+                    MaiSay
+                  </span>
+                  <Status live>Live on iOS and Android</Status>
+                </div>
+                <h2 className={`${sectionTitle} mb-5`}>Chinese, finally explained.</h2>
+                <p className="text-[17px] leading-relaxed max-w-[44ch] mb-8">
+                  A complete Chinese course that gets you speaking. Pick a
+                  route for your goal or the HSK 3.0 exam. Lessons teach
+                  before they test, every syllable you say gets feedback, and
+                  any word list turns into lessons.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a href={links.maisayAppStore} target="_blank" rel="noopener noreferrer" className={inkButton}>
+                    Get it on the App Store
+                  </a>
+                  <a href={links.maisayPlay} target="_blank" rel="noopener noreferrer" className={inkButton}>
+                    Get it on Google Play
+                  </a>
+                  <a
+                    href={links.maisay}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2 py-3 text-[15px] font-semibold underline underline-offset-4 decoration-2 hover:decoration-ink/40"
+                  >
+                    maisay.app
+                  </a>
+                </div>
+              </div>
+
+              {/* The app's own App Store screenshots (maisay product/store/out/v6), staggered like Stepo's. */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 items-start max-h-[340px] sm:max-h-[460px] lg:max-h-none lg:self-end lg:-mb-12">
+                {maisayShots.map((shot, i) => (
+                  <img
+                    key={shot.src}
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    width={720}
+                    height={1564}
+                    className="w-full h-auto rounded-2xl shadow-[0_18px_40px_-12px_rgba(90,20,40,0.35)]"
+                    style={{ marginTop: `${[0, 12, 5][i]}%` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section
             aria-labelledby="stepo-title"
             className="rounded-[32px] overflow-hidden text-stepo-ink bg-gradient-to-b from-stepo to-stepo-deep"
@@ -108,67 +171,6 @@ function App() {
             </div>
           </section>
 
-          <section aria-labelledby="maisay-title" className="rounded-[32px] overflow-hidden bg-maisay text-ink">
-            <div className="grid lg:grid-cols-[6fr_5fr] gap-8 lg:gap-6 px-6 pt-8 sm:px-10 sm:pt-12 lg:pl-10 lg:pr-14">
-              <div className="lg:order-2 lg:pb-14 lg:self-center">
-                <div className="flex flex-wrap items-center gap-3 mb-8">
-                  <img
-                    src="/images/apps/maisay-icon.webp"
-                    alt=""
-                    className="w-12 h-12 rounded-[12px] ring-2 ring-ink/10"
-                  />
-                  <span id="maisay-title" className="font-display text-2xl font-bold tracking-tight">
-                    MaiSay
-                  </span>
-                  <Status live>Live on iOS and Android</Status>
-                </div>
-                <h2 className={`${sectionTitle} mb-5`}>A complete Chinese course that gets you speaking.</h2>
-                <p className="text-[17px] leading-relaxed text-ink-muted max-w-[44ch] mb-8">
-                  Pick a route for your goal or the HSK 3.0 exam. Lessons
-                  teach before they practise, every syllable you say gets
-                  feedback on its initial, final and tone, and any word list
-                  turns into lessons.
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a href={links.maisayAppStore} target="_blank" rel="noopener noreferrer" className={inkButton}>
-                    Get it on the App Store
-                  </a>
-                  <a href={links.maisayPlay} target="_blank" rel="noopener noreferrer" className={inkButton}>
-                    Get it on Google Play
-                  </a>
-                  <a
-                    href={links.maisay}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-2 py-3 text-[15px] font-semibold underline underline-offset-4 decoration-2 hover:decoration-ink/40"
-                  >
-                    maisay.app
-                  </a>
-                </div>
-              </div>
-
-              <div className="relative lg:order-1 min-h-[300px] sm:min-h-[400px] lg:min-h-[480px]">
-                <img
-                  src="/images/apps/maisay-syllables.webp"
-                  alt="MaiSay scoring each syllable of a spoken sentence, with one syllable flagged"
-                  loading="lazy"
-                  className="absolute left-0 top-0 w-[78%] max-w-[440px] -rotate-2"
-                />
-                <img
-                  src="/images/apps/maisay-fix.webp"
-                  alt="MaiSay naming the one sound to repair: aim for zh, not z"
-                  loading="lazy"
-                  className="absolute left-[16%] top-[38%] w-[66%] max-w-[380px] rotate-3"
-                />
-                <img
-                  src="/images/apps/maisay-mai.webp"
-                  alt="Mai, the MaiSay mascot, reading a book"
-                  loading="lazy"
-                  className="absolute right-0 bottom-0 w-[36%] max-w-[230px]"
-                />
-              </div>
-            </div>
-          </section>
         </div>
 
         <section id="writing" aria-labelledby="writing-title" className="scroll-mt-20 px-2 pt-20 md:pt-28">

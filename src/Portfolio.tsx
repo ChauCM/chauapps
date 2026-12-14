@@ -70,8 +70,8 @@ const caseStudies: CaseStudy[] = [
     url: 'https://maisay.app',
     urlLabel: 'maisay.app',
     images: [
-      { src: '/images/apps/maisay-syllables.webp', alt: 'MaiSay scoring each syllable of a spoken sentence', fit: 'contain', flex: 1.15 },
-      { src: '/images/apps/maisay-fix.webp', alt: 'MaiSay naming the one sound to repair', fit: 'contain' },
+      { src: '/images/apps/maisay-01.webp', alt: 'MaiSay: Chinese, finally explained', fit: 'contain' },
+      { src: '/images/apps/maisay-07.webp', alt: 'MaiSay grading each syllable and naming the one fix', fit: 'contain' },
     ],
     problem:
       'Learning apps test everything except the thing people actually want: whether you can say it. Scoring a spoken syllable means grading its initial, final and tone separately, and doing it without telling a learner they are wrong when a teacher would have accepted them.',
