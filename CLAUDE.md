@@ -25,18 +25,18 @@ There are no tests in this repo.
 - **Routing**: `src/main.tsx` mounts a `BrowserRouter` with three routes: `/` → `src/App.tsx` (company home), `/portfolio` → `src/Portfolio.tsx` (founder profile), `/blog/:slug` → `src/BlogPost.tsx`. SPA fallback is configured in `firebase.json` (`rewrites` send all paths to `/index.html`).
 - **Shared chrome**: `src/site.tsx` exports `SiteNav`, `SiteFooter` and `ScrollManager` (hash and scroll-to-top handling). Every page uses them; pass `width="wide"` on the home page, default is the 680px reading column. External URLs and the company email live in `src/links.ts`.
 - **App.tsx** is the company home: hero, one panel per app on that app's own brand ground (`stepo` and `maisay` colors in `tailwind.config.js`), the post list from `src/posts.ts`, and a founder section linking to `/portfolio`. Product images are in `public/images/apps/` and come from each app's own store kit or landing page; refresh them from there, do not redraw them.
-- **App status is copy**: "Live on iOS and Android" and "Coming soon" are written in `App.tsx`. Update the MaiSay panel (status, button, store links in `src/links.ts`) when it launches.
+- **App status is copy**: "Live on iOS and Android" is written in `App.tsx`; store links live in `src/links.ts`. The MaiSay copy names no scorer internals (model, quantization, cost per call, how thresholds are set).
 - **Portfolio.tsx** is a self-contained resume/portfolio page; profile image lives at `public/images/profile.jpg`.
 - **Styling** uses Tailwind with `paper`/`ink`/`rule` neutrals and `brand-*` blues. Headings use `font-display` (Bricolage Grotesque), body is Inter.
 - **Animations**: the home page has one page-load fade on the hero and nothing else. Portfolio uses Framer Motion `whileInView` reveals.
 
 ## Deployment
 
-Hosting is Firebase (`firebase.json` → `public: "dist"`). Use `./deploy.sh` rather than running `firebase deploy` directly so the build runs first. The `.firebase/hosting.*.cache` file is checked in and updated by deploys.
+Hosting is Cloudflare Workers static assets (`wrangler.jsonc`, custom domain chauapps.com; DNS on Cloudflare, registrar Namecheap). `./deploy.sh` builds and runs `wrangler deploy`. Firestore (comments) stays on Firebase: `firebase deploy --only firestore:rules`.
 
 ## SEO / social previews
 
-`vite.config.ts` contains a `postStaticMetaPlugin` that, after each build, emits `dist/blog/<slug>/index.html` per post with per-page `<title>`, `description`, OpenGraph and Twitter Card meta. The default site meta lives in `index.html` between `<!--meta:start-->` and `<!--meta:end-->` markers — the plugin swaps that block surgically so the hashed JS/CSS refs are preserved. Firebase Hosting serves the matching static file before the SPA-fallback rewrite, so social scrapers (which do not run JS) see real per-route meta.
+`vite.config.ts` contains a `postStaticMetaPlugin` that, after each build, emits `dist/blog/<slug>/index.html` per post with per-page `<title>`, `description`, OpenGraph and Twitter Card meta. The default site meta lives in `index.html` between `<!--meta:start-->` and `<!--meta:end-->` markers — the plugin swaps that block surgically so the hashed JS/CSS refs are preserved. Cloudflare serves the matching static file (`html_handling: drop-trailing-slash`) before the SPA fallback, so social scrapers (which do not run JS) see real per-route meta.
 
 When adding a post, update **both**:
 1. `src/posts.ts` (drives the in-app reader)

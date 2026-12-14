@@ -41,9 +41,9 @@ function App() {
             Chau Apps makes its own apps and runs them.
           </h1>
           <p className="mt-7 text-lg md:text-xl text-ink-muted leading-relaxed max-w-[52ch]">
-            A software company from Vietnam. Stepo is live on the App
-            Store and Google Play, and MaiSay opens soon. The founder writes
-            about the engineering behind both.
+            A software company from Vietnam. Stepo and MaiSay are live on
+            the App Store and Google Play. The founder writes about the
+            engineering behind both.
           </p>
         </motion.header>
 
@@ -120,18 +120,21 @@ function App() {
                   <span id="maisay-title" className="font-display text-2xl font-bold tracking-tight">
                     MaiSay
                   </span>
-                  <Status>Coming soon</Status>
+                  <Status live>Live on iOS and Android</Status>
                 </div>
-                <h2 className={`${sectionTitle} mb-5`}>Speak Mandarin. Graded like a teacher.</h2>
+                <h2 className={`${sectionTitle} mb-5`}>A complete Chinese course that gets you speaking.</h2>
                 <p className="text-[17px] leading-relaxed text-ink-muted max-w-[44ch] mb-8">
-                  MaiSay is a Mandarin course built around speaking. Say a
-                  sentence out loud and it scores every syllable on its
-                  initial, final and tone, then shows the one fix to make.
-                  Coming to iOS and Android.
+                  Pick a route for your goal or the HSK 3.0 exam. Lessons
+                  teach before they practise, every syllable you say gets
+                  feedback on its initial, final and tone, and any word list
+                  turns into lessons.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <a href={links.maisay} target="_blank" rel="noopener noreferrer" className={inkButton}>
-                    Join the waitlist
+                  <a href={links.maisayAppStore} target="_blank" rel="noopener noreferrer" className={inkButton}>
+                    Get it on the App Store
+                  </a>
+                  <a href={links.maisayPlay} target="_blank" rel="noopener noreferrer" className={inkButton}>
+                    Get it on Google Play
                   </a>
                   <a
                     href={links.maisay}

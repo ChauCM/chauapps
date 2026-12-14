@@ -1,0 +1,12 @@
+// chauapps.com: the built site in dist/ served by Cloudflare Workers static assets.
+// Unknown paths fall back to index.html for the React router; dist/blog/<slug>/index.html is served first.
+{
+  "name": "chauapps",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "chauapps.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application"
+  }
+}

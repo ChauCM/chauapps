@@ -66,7 +66,7 @@ const caseStudies: CaseStudy[] = [
   },
   {
     title: 'MaiSay',
-    meta: 'Mandarin speaking course · waitlist open',
+    meta: 'Complete Chinese course · live on both stores',
     url: 'https://maisay.app',
     urlLabel: 'maisay.app',
     images: [
@@ -74,15 +74,15 @@ const caseStudies: CaseStudy[] = [
       { src: '/images/apps/maisay-fix.webp', alt: 'MaiSay naming the one sound to repair', fit: 'contain' },
     ],
     problem:
-      'Learning apps test everything except the thing people actually want: whether you can say it. Scoring a spoken syllable means grading its initial, final and tone separately, and doing it without telling a Vietnamese learner they are wrong when a teacher would have accepted them.',
+      'Learning apps test everything except the thing people actually want: whether you can say it. Scoring a spoken syllable means grading its initial, final and tone separately, and doing it without telling a learner they are wrong when a teacher would have accepted them.',
     built:
-      'I built the pronunciation scorer as its own service, separate from the API so a model restart never takes the app down. I picked an INT8-quantized Conformer/CTC model, benchmarked it before designing around it, and put it behind an interface with a deterministic mock so nothing else in the codebase talks to a model. Then I designed the rater corpus that decides where the score thresholds actually sit.',
+      'I built the pronunciation scorer as its own private service, separate from the API so a model restart never takes the app down. I benchmarked it before designing around it, and put it behind an interface with a deterministic test double so nothing else in the codebase talks to a model. The course, the lessons and the store listing are mine too.',
     metrics: [
-      { value: '0.018', label: 'CPU-seconds per utterance, measured' },
-      { value: '~10×', label: 'cheaper than the cost model assumed' },
+      { value: '4.9', label: 'App Store rating' },
+      { value: '~10×', label: 'cheaper than the first cost estimate' },
       { value: '3', label: 'scores per syllable: initial, final, tone' },
     ],
-    stack: ['ONNX Runtime', 'Conformer/CTC', 'Flutter', '.NET 10', 'PostgreSQL', 'Render'],
+    stack: ['Flutter', '.NET 10', 'PostgreSQL', 'Render', 'Cloudflare'],
   },
   {
     title: 'Stepo',
@@ -265,10 +265,9 @@ function Portfolio() {
               </p>
               <p className="text-[15px] text-ink leading-[1.65] mb-3">
                 Now I build my own, front to back: a social goal-tracking app
-                that's live on both stores, and a Mandarin speaking course whose
-                pronunciation scorer I picked, benchmarked and host. I don't
-                train models. I pick them, stand them up, and keep them running
-                at a cost that works.
+                and a complete Chinese course, both live on both stores. The
+                course grades every syllable a learner says, on a scorer I run
+                myself at a cost that works.
               </p>
               <div className="flex items-center gap-4 text-ink-faint">
                 <a
